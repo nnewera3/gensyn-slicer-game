@@ -1,0 +1,134 @@
+/* Gensyn Pixel Typography and Effects */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&display=swap');
+
+/* Pixel font for titles */
+.pixel-text {
+  font-family: 'Press Start 2P', 'Orbitron', monospace;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: -webkit-crisp-edges;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.5);
+}
+
+/* Alternative pixel font for body text */
+.retro-text {
+  font-family: 'Orbitron', 'Courier New', monospace;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+/* Gensyn theme animations */
+@keyframes gensyn-pulse {
+  0%, 100% { 
+    transform: scale(1); 
+    opacity: 1;
+  }
+  50% { 
+    transform: scale(1.05); 
+    opacity: 0.8;
+  }
+}
+
+@keyframes gensyn-float {
+  0%, 100% { 
+    transform: translateY(0px); 
+  }
+  50% { 
+    transform: translateY(-10px); 
+  }
+}
+
+@keyframes gensyn-glow {
+  0%, 100% { 
+    text-shadow: 0 0 5px #FADCD9, 0 0 10px #FADCD9, 0 0 15px #FADCD9;
+  }
+  50% { 
+    text-shadow: 0 0 10px #CFA6A3, 0 0 20px #CFA6A3, 0 0 30px #CFA6A3;
+  }
+}
+
+/* Animation classes */
+.animate-gensyn-pulse {
+  animation: gensyn-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-gensyn-float {
+  animation: gensyn-float 3s ease-in-out infinite;
+}
+
+.animate-gensyn-glow {
+  animation: gensyn-glow 2s ease-in-out infinite alternate;
+}
+
+/* Gensyn button effects */
+.gensyn-button {
+  position: relative;
+  overflow: hidden;
+  border: 2px solid #FADCD9;
+  background: linear-gradient(135deg, #FADCD9 0%, #CFA6A3 100%);
+  color: #000000;
+  font-family: 'Orbitron', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+
+.gensyn-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(250, 220, 217, 0.4);
+  border-color: #CFA6A3;
+}
+
+.gensyn-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 15px rgba(250, 220, 217, 0.3);
+}
+
+/* Retro CRT effect */
+.crt-effect {
+  position: relative;
+}
+
+.crt-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    transparent 50%, 
+    rgba(250, 220, 217, 0.03) 50%
+  );
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .pixel-text {
+    text-shadow: none;
+    border: 1px solid #FADCD9;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-gensyn-pulse,
+  .animate-gensyn-float,
+  .animate-gensyn-glow {
+    animation: none;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .pixel-text {
+    font-size: 0.8em;
+    letter-spacing: 1px;
+  }
+}
